@@ -121,9 +121,3 @@ Any modern browser with ES6, FileReader API, and Canvas support:
 - Chrome / Edge 90+
 - Firefox 90+
 - Safari 15+
-
----
-
-## License
-
-MIT
