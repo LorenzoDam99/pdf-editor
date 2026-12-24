@@ -4,7 +4,7 @@
 
 Un editor di PDF che gira tutto nel browser. Apri un PDF, aggiungi testo, immagini e forme, ritaglia le pagine o unisci pagine da più file, poi scarica il risultato. I file non lasciano mai il tuo dispositivo.
 
-**[Provalo online](https://lorenzodam99.github.io/pdf-editor/)**
+**[Provalo online](https://lorenzodam99.github.io/pdf-editor/)**. Non hai un PDF a portata di mano? Clicca *Prova con un esempio*.
 
 ![Editor PDF](docs/screenshot.jpg)
 

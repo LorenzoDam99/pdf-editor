@@ -4,7 +4,7 @@
 
 A PDF editor that runs entirely in the browser. Open a PDF, add text, images and shapes, crop pages, or combine pages from several files, then download the result. Your files never leave your device.
 
-**[Try it online](https://lorenzodam99.github.io/pdf-editor/)**
+**[Try it online](https://lorenzodam99.github.io/pdf-editor/)**. No PDF at hand? Click *Try an example*.
 
 ![PDF Editor](docs/screenshot.jpg)
 

@@ -4,6 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Editor PDF</title>
+  <meta name="description" content="Edit PDFs in your browser: add text, images and shapes, crop pages or combine several files. Nothing is uploaded." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1a'/%3E%3Cpath d='M10 6h8l5 5v15H10z' fill='%23fff'/%3E%3Cpath d='M18 6v5h5' fill='%239db8e8'/%3E%3Cpath d='M13 16h7M13 20h7' stroke='%232563eb' stroke-width='2'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lorenzodam99.github.io/pdf-editor/" />
+  <meta property="og:title" content="PDF Editor" />
+  <meta property="og:description" content="Edit PDFs in your browser: add text, images and shapes, crop pages or combine several files. Nothing is uploaded." />
+  <meta property="og:image" content="https://lorenzodam99.github.io/pdf-editor/docs/screenshot.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -16,13 +24,13 @@
   --bg-canvas: #e9e7e1;
   --ink: #1a1a1a;
   --ink-2: #4a4a4a;
-  --ink-3: #8a8784;
+  --ink-3: #6b6865;
   --line: #e5e3df;
   --line-2: #d4d2cd;
   --accent: oklch(55% 0.15 250);
   --accent-soft: oklch(95% 0.04 250);
   --accent-hover: oklch(48% 0.16 250);
-  --danger: oklch(58% 0.18 25);
+  --danger: oklch(50% 0.18 25);
   --danger-soft: oklch(95% 0.04 25);
   --shadow-sm: 0 1px 2px rgba(20,18,14,0.06);
   --shadow: 0 6px 24px rgba(20,18,14,0.10), 0 1px 2px rgba(20,18,14,0.06);
@@ -66,16 +74,19 @@ input, select, textarea { font-family:inherit; }
 .tool-tip { position:absolute; left:calc(100% + 8px); top:50%; transform:translateY(-50%); background:var(--ink); color:var(--bg-elev); padding:5px 9px; border-radius:6px; font-size:12px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 0.15s ease; z-index:50; }
 .tool-tip kbd { background:rgba(255,255,255,0.18); padding:1px 5px; border-radius:3px; font-size:10px; font-family:var(--font-mono); margin-left:6px; }
 .tool:hover .tool-tip { opacity:1; }
-.canvas-area { grid-area:canvas; background:var(--bg-canvas); position:relative; overflow:auto; display:flex; align-items:center; justify-content:center; }
-.canvas-empty { text-align:center; color:var(--ink-3); padding:40px; max-width:460px; }
+.canvas-area { grid-area:canvas; background:var(--bg-canvas); position:relative; overflow:auto; display:flex; }
+.canvas-empty { margin:auto; text-align:center; color:var(--ink-3); padding:40px; max-width:460px; }
 .canvas-empty .drop-zone { border:2px dashed var(--line-2); border-radius:var(--radius-lg); padding:60px 40px; background:var(--bg-elev); transition:all 0.18s ease; }
 .canvas-empty.dragover .drop-zone { border-color:var(--accent); background:var(--accent-soft); }
 .canvas-empty h2 { margin:18px 0 6px; font-size:20px; letter-spacing:-0.01em; color:var(--ink); font-weight:600; }
 .canvas-empty p { margin:0 0 22px; color:var(--ink-2); font-size:14px; }
 .canvas-empty .upload-icon { width:56px; height:56px; background:var(--bg); border-radius:16px; display:inline-grid; place-items:center; color:var(--accent); }
 .canvas-empty .upload-icon svg { width:28px; height:28px; }
+.canvas-empty .sample-btn { display:flex; width:fit-content; margin:10px auto 0; }
 .canvas-empty .formats { margin-top:16px; font-family:var(--font-mono); font-size:11px; color:var(--ink-3); letter-spacing:0.04em; }
-.page-stage { position:relative; margin:32px; background:white; box-shadow:var(--shadow-lg); flex-shrink:0; }
+/* margin:auto centra la pagina quando ci sta e, a differenza di "center", non ne nasconde l'inizio quando è più grande */
+.canvas-area.has-page { padding:40px 32px 32px; }
+.page-stage { position:relative; margin:auto; background:white; box-shadow:var(--shadow-lg); flex-shrink:0; }
 .page-stage canvas { display:block; }
 .page-stage .overlay { position:absolute; inset:0; overflow:hidden; }
 .obj { position:absolute; user-select:none; cursor:move; outline:1px solid transparent; transition:outline-color 0.1s ease; }
@@ -119,7 +130,7 @@ input, select, textarea { font-family:inherit; }
 .row .field { margin-bottom:8px; }
 .row .field:not(:only-child) label { width:12px; }
 .color-swatch-row { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-bottom:8px; }
-.color-swatch { aspect-ratio:1/1; border-radius:6px; border:1px solid var(--line); cursor:pointer; position:relative; transition:transform 0.12s ease; }
+.color-swatch { padding:0; aspect-ratio:1/1; border-radius:6px; border:1px solid var(--line); cursor:pointer; position:relative; transition:transform 0.12s ease; }
 .color-swatch:hover { transform:scale(1.08); }
 .color-swatch.active::after { content:""; position:absolute; inset:-3px; border:2px solid var(--accent); border-radius:8px; }
 .color-input { display:flex; align-items:center; gap:8px; }
@@ -134,11 +145,11 @@ input, select, textarea { font-family:inherit; }
 .delete-btn svg { width:14px; height:14px; }
 .right-panel .scroll { flex:1; overflow:auto; }
 .doc-summary { padding:14px 18px; border-bottom:1px solid var(--line); background:var(--bg); }
-.doc-summary .label { font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-3); margin-bottom:4px; }
+.doc-summary .label { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-3); margin-bottom:4px; }
 .doc-summary .filename { font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .doc-summary .meta { font-family:var(--font-mono); font-size:11px; color:var(--ink-3); margin-top:4px; }
 .pages-strip { grid-area:pages; background:var(--bg-elev); border-top:1px solid var(--line); display:flex; align-items:center; gap:10px; padding:10px 16px; overflow-x:auto; overflow-y:hidden; }
-.page-thumb { flex-shrink:0; width:56px; height:72px; background:white; border:1.5px solid var(--line); border-radius:4px; position:relative; cursor:pointer; overflow:hidden; transition:all 0.12s ease; }
+.page-thumb { padding:0; flex-shrink:0; width:56px; height:72px; background:white; border:1.5px solid var(--line); border-radius:4px; position:relative; cursor:pointer; overflow:hidden; transition:all 0.12s ease; }
 .page-thumb:hover { border-color:var(--line-2); }
 .page-thumb.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
 .page-thumb canvas { width:100%; height:100%; display:block; }
@@ -246,7 +257,8 @@ const I18N = {
     openPdf: 'Apri PDF', openOther: 'Apri altro', print: 'Stampa', downloadPdf: 'Scarica PDF', download: 'Scarica',
     tool_select: 'Seleziona', tool_text: 'Testo', tool_image: 'Immagine', tool_rect: 'Forma', tool_erase: 'Copri', tool_crop: 'Ritaglia',
     emptyTitle: 'Carica un PDF per iniziare', emptyText: 'Trascina un file qui oppure clicca per selezionarlo dal computer.',
-    choosePdf: 'Seleziona PDF', emptyNote: 'PDF · resta sul tuo dispositivo',
+    choosePdf: 'Seleziona PDF', trySample: 'Prova con un esempio', sourceCode: 'Codice su GitHub', sampleName: 'esempio',
+    sampleTitle: 'Relazione annuale', sampleIntro: 'Questo documento serve solo per provare l\'editor.', sampleTips: ['Premi T e clicca sulla pagina per aggiungere un testo.', 'Premi R e trascina per disegnare un rettangolo.', 'Premi I per inserire un\'immagine o un logo.', 'Trascina gli elementi: le guide aiutano ad allinearli.', 'Al termine, scarica il PDF modificato.'], sampleChart: 'Vendite per trimestre', samplePage2: 'Seconda pagina', emptyNote: 'PDF · resta sul tuo dispositivo',
     page: 'Pagina', pageLower: 'pagina', pagesLower: 'pagine', files: 'file', imagePlaceholder: 'immagine', defaultText: 'Testo',
     loadingPdf: 'Caricamento PDF…', loadingExport: 'Generazione PDF…', loadingPrint: 'Preparazione stampa…', loadingMerge: 'Creazione PDF combinato…',
     pdfLoaded: 'PDF caricato', pdfLoadError: 'Errore nel caricamento del PDF', pdfExported: 'PDF esportato',
@@ -276,7 +288,8 @@ const I18N = {
     openPdf: 'Open PDF', openOther: 'Open another', print: 'Print', downloadPdf: 'Download PDF', download: 'Download',
     tool_select: 'Select', tool_text: 'Text', tool_image: 'Image', tool_rect: 'Shape', tool_erase: 'Cover', tool_crop: 'Crop',
     emptyTitle: 'Load a PDF to get started', emptyText: 'Drop a file here or click to pick one from your computer.',
-    choosePdf: 'Choose PDF', emptyNote: 'PDF · stays on your device',
+    choosePdf: 'Choose PDF', trySample: 'Try an example', sourceCode: 'Source on GitHub', sampleName: 'example',
+    sampleTitle: 'Annual report', sampleIntro: 'This document is only here to try the editor.', sampleTips: ['Press T and click on the page to add some text.', 'Press R and drag to draw a rectangle.', 'Press I to insert an image or a logo.', 'Drag elements around: guides help you align them.', 'When you are done, download the edited PDF.'], sampleChart: 'Sales by quarter', samplePage2: 'Second page', emptyNote: 'PDF · stays on your device',
     page: 'Page', pageLower: 'page', pagesLower: 'pages', files: 'files', imagePlaceholder: 'image', defaultText: 'Text',
     loadingPdf: 'Loading PDF…', loadingExport: 'Generating PDF…', loadingPrint: 'Preparing to print…', loadingMerge: 'Building the combined PDF…',
     pdfLoaded: 'PDF loaded', pdfLoadError: 'Could not load the PDF', pdfExported: 'PDF exported',
@@ -694,7 +707,7 @@ function ColorBlock({ value, onChange, label = t('color') }) {
     <div className="panel-section" style={{ paddingTop: 14, paddingBottom: 14 }}>
       <h3>{label}</h3>
       <div className="color-swatch-row">
-        {PRESET_COLORS.map(c => <div key={c} className={`color-swatch ${value === c ? 'active' : ''}`} style={{ background: c }} onClick={() => onChange(c)} />)}
+        {PRESET_COLORS.map(c => <button type="button" key={c} className={`color-swatch ${value === c ? 'active' : ''}`} style={{ background: c }} aria-label={c} aria-pressed={value === c} onClick={() => onChange(c)} />)}
       </div>
       <div className="color-input">
         <input type="color" value={value || '#000000'} onChange={(e) => onChange(e.target.value)} />
@@ -728,12 +741,12 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
             <h3>{t('cropArea')}</h3>
             <p style={{ margin:'0 0 12px', color:'var(--ink-3)', fontSize:12, lineHeight:1.5 }}>{t('cropHint')}</p>
             <div className="row">
-              <div className="field"><label>X</label><input className="input num" type="number" value={Math.round(cropRect.x)} onChange={(e) => setCropRect({ ...cropRect, x: +e.target.value })} /></div>
-              <div className="field"><label>Y</label><input className="input num" type="number" value={Math.round(cropRect.y)} onChange={(e) => setCropRect({ ...cropRect, y: +e.target.value })} /></div>
+              <div className="field"><label>X</label><input aria-label="X" className="input num" type="number" value={Math.round(cropRect.x)} onChange={(e) => setCropRect({ ...cropRect, x: +e.target.value })} /></div>
+              <div className="field"><label>Y</label><input aria-label="Y" className="input num" type="number" value={Math.round(cropRect.y)} onChange={(e) => setCropRect({ ...cropRect, y: +e.target.value })} /></div>
             </div>
             <div className="row">
-              <div className="field"><label>{t('widthShort')}</label><input className="input num" type="number" value={Math.round(cropRect.w)} onChange={(e) => setCropRect({ ...cropRect, w: +e.target.value })} /></div>
-              <div className="field"><label>{t('heightShort')}</label><input className="input num" type="number" value={Math.round(cropRect.h)} onChange={(e) => setCropRect({ ...cropRect, h: +e.target.value })} /></div>
+              <div className="field"><label>{t('widthShort')}</label><input aria-label={t('widthShort')} className="input num" type="number" value={Math.round(cropRect.w)} onChange={(e) => setCropRect({ ...cropRect, w: +e.target.value })} /></div>
+              <div className="field"><label>{t('heightShort')}</label><input aria-label={t('heightShort')} className="input num" type="number" value={Math.round(cropRect.h)} onChange={(e) => setCropRect({ ...cropRect, h: +e.target.value })} /></div>
             </div>
             <button className="delete-btn" style={{ marginTop: 10 }} onClick={() => setCropRect(null)}><Icon.X /> {t('removeCrop')}</button>
           </div>
@@ -743,20 +756,20 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
             <div className="panel-section">
               <h3>{t('positionSize')}</h3>
               <div className="row">
-                <div className="field"><label>X</label><input className="input num" type="number" value={Math.round(obj.x)} onChange={(e) => onUpdate({ x: +e.target.value })} /></div>
-                <div className="field"><label>Y</label><input className="input num" type="number" value={Math.round(obj.y)} onChange={(e) => onUpdate({ y: +e.target.value })} /></div>
+                <div className="field"><label>X</label><input aria-label="X" className="input num" type="number" value={Math.round(obj.x)} onChange={(e) => onUpdate({ x: +e.target.value })} /></div>
+                <div className="field"><label>Y</label><input aria-label="Y" className="input num" type="number" value={Math.round(obj.y)} onChange={(e) => onUpdate({ y: +e.target.value })} /></div>
               </div>
               <div className="row">
-                <div className="field"><label>{t('widthShort')}</label><input className="input num" type="number" value={Math.round(obj.w)} onChange={(e) => onUpdate({ w: Math.max(4, +e.target.value) })} /></div>
-                <div className="field"><label>{t('heightShort')}</label><input className="input num" type="number" value={Math.round(obj.h)} onChange={(e) => onUpdate({ h: Math.max(4, +e.target.value) })} /></div>
+                <div className="field"><label>{t('widthShort')}</label><input aria-label={t('widthShort')} className="input num" type="number" value={Math.round(obj.w)} onChange={(e) => onUpdate({ w: Math.max(4, +e.target.value) })} /></div>
+                <div className="field"><label>{t('heightShort')}</label><input aria-label={t('heightShort')} className="input num" type="number" value={Math.round(obj.h)} onChange={(e) => onUpdate({ h: Math.max(4, +e.target.value) })} /></div>
               </div>
               <div className="field">
                 <label>{t('rotation')}</label>
-                <input className="input num" type="number" value={Math.round(obj.rotation || 0)} onChange={(e) => onUpdate({ rotation: +e.target.value })} />
+                <input aria-label={t('rotation')} className="input num" type="number" value={Math.round(obj.rotation || 0)} onChange={(e) => onUpdate({ rotation: +e.target.value })} />
               </div>
               <div className="field">
                 <label>{t('opacity')}</label>
-                <input type="range" min="0" max="1" step="0.01" value={obj.opacity ?? 1} onChange={(e) => onUpdate({ opacity: +e.target.value })} style={{ flex: 1 }} />
+                <input aria-label={t('opacity')} type="range" min="0" max="1" step="0.01" value={obj.opacity ?? 1} onChange={(e) => onUpdate({ opacity: +e.target.value })} style={{ flex: 1 }} />
                 <span style={{ fontFamily:'var(--font-mono)', fontSize:12, color:'var(--ink-3)', minWidth:32, textAlign:'right' }}>{Math.round((obj.opacity ?? 1) * 100)}%</span>
               </div>
             </div>
@@ -768,7 +781,7 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
                   <div className="row" style={{ marginTop: 10 }}>
                     <div className="field" style={{ marginBottom: 0 }}>
                       <label>{t('font')}</label>
-                      <select className="select" value={obj.fontFamily} onChange={(e) => onUpdate({ fontFamily: e.target.value })}>
+                      <select aria-label={t('font')} className="select" value={obj.fontFamily} onChange={(e) => onUpdate({ fontFamily: e.target.value })}>
                         {FONTS.map(f => <option key={f} value={f}>{f}</option>)}
                       </select>
                     </div>
@@ -776,7 +789,7 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
                   <div className="row" style={{ marginTop: 8 }}>
                     <div className="field" style={{ marginBottom: 0 }}>
                       <label>{t('fontSize')}</label>
-                      <input className="input num" type="number" min="6" max="200" value={obj.fontSize} onChange={(e) => onUpdate({ fontSize: +e.target.value })} />
+                      <input aria-label={t('fontSize')} className="input num" type="number" min="6" max="200" value={obj.fontSize} onChange={(e) => onUpdate({ fontSize: +e.target.value })} />
                     </div>
                   </div>
                   <div className="row" style={{ marginTop: 8, gap: 4 }}>
@@ -799,7 +812,7 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
                   <h3>{t('border')}</h3>
                   <div className="field">
                     <label>{t('thickness')}</label>
-                    <input className="input num" type="number" min="0" max="20" value={obj.strokeWidth || 0} onChange={(e) => onUpdate({ strokeWidth: +e.target.value, stroke: +e.target.value > 0 && (!obj.stroke || obj.stroke === 'none') ? '#1a1a1a' : obj.stroke })} />
+                    <input aria-label={t('thickness')} className="input num" type="number" min="0" max="20" value={obj.strokeWidth || 0} onChange={(e) => onUpdate({ strokeWidth: +e.target.value, stroke: +e.target.value > 0 && (!obj.stroke || obj.stroke === 'none') ? '#1a1a1a' : obj.stroke })} />
                   </div>
                   {(obj.strokeWidth || 0) > 0 && (
                     <div className="color-input">
@@ -863,6 +876,12 @@ const TOOLS = [
   { id: 'crop', shortcut: 'C', icon: () => <Icon.Crop /> },
 ];
 
+const GitHubLink = () => (
+  <a className="icon-btn" href="https://github.com/LorenzoDam99/pdf-editor" target="_blank" rel="noopener" title={t('sourceCode')} aria-label={t('sourceCode')}>
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+);
+
 const LangSwitch = ({ lang, setLang }) => (
   <div className="mode-switch lang-switch" role="group" aria-label="Lingua / Language">
     {['it', 'en'].map(l => <button key={l} className={lang === l ? 'active' : ''} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
@@ -891,6 +910,8 @@ function App({ active, mode, setMode, lang, setLang }) {
   const imageInputRef = useRef(null);
   const pendingImagePos = useRef(null);
   const loadId = useRef(0);
+  const areaRef = useRef(null);
+  useEffect(() => { areaRef.current?.scrollTo(0, 0); }, [pdfDoc, currentPage]); // ogni pagina si apre dall'inizio
 
   const showToast = (msg, type = 'default') => { setToast({ msg, type }); setTimeout(() => setToast(null), type === 'error' ? 6000 : 2200); };
   const showExportError = (err, fallback) => {
@@ -922,6 +943,30 @@ function App({ active, mode, setMode, lang, setLang }) {
       })();
     } catch (err) { console.error(err); showToast(t('pdfLoadError'), 'error'); }
     finally { setLoading(null); }
+  };
+
+  // Documento di prova creato al momento, per chi non ha un PDF sottomano
+  const loadSample = async () => {
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    const ink = rgb(0.13, 0.13, 0.16), blue = rgb(0.12, 0.23, 0.42);
+    const addPage = (title) => {
+      const p = doc.addPage([595, 842]);
+      p.drawRectangle({ x: 0, y: 752, width: 595, height: 90, color: blue });
+      p.drawText(title, { x: 48, y: 788, size: 26, font: bold, color: rgb(1, 1, 1) });
+      return p;
+    };
+    const first = addPage(t('sampleTitle'));
+    first.drawText(t('sampleIntro'), { x: 48, y: 706, size: 13, font, color: ink });
+    I18N[currentLang].sampleTips.forEach((tip, i) => first.drawText(`${i + 1}.  ${tip}`, { x: 48, y: 668 - i * 26, size: 12, font, color: ink }));
+    first.drawText(t('sampleChart'), { x: 48, y: 486, size: 14, font: bold, color: ink });
+    [90, 130, 112, 176].forEach((h, i) => {
+      first.drawRectangle({ x: 60 + i * 120, y: 270, width: 70, height: h, color: rgb(0.2, 0.45, 0.8) });
+      first.drawText(`Q${i + 1}`, { x: 86 + i * 120, y: 250, size: 11, font, color: ink });
+    });
+    addPage(t('samplePage2'));
+    await loadFile(new File([await doc.save()], `${t('sampleName')}.pdf`, { type: 'application/pdf' }));
   };
 
   const captureSnapshot = () => ({ pageEdits: JSON.parse(JSON.stringify(pageEdits)), cropMap: JSON.parse(JSON.stringify(cropMap)) });
@@ -1032,6 +1077,7 @@ function App({ active, mode, setMode, lang, setLang }) {
           <button className="btn" onClick={onPrint} disabled={!pdfDoc}><Icon.Print />{t('print')}</button>
           <button className="btn btn-accent" onClick={onExport} disabled={!pdfDoc}><Icon.Download />{t('downloadPdf')}</button>
           <LangSwitch lang={lang} setLang={setLang} />
+          <GitHubLink />
         </div>
         <input ref={fileInputRef} type="file" accept="application/pdf" className="hidden-input" onChange={(e) => { loadFile(e.target.files?.[0]); e.target.value = ''; }} />
         <input ref={imageInputRef} type="file" accept="image/*" className="hidden-input" onChange={onImageInput} />
@@ -1051,7 +1097,7 @@ function App({ active, mode, setMode, lang, setLang }) {
         ))}
       </div>
 
-      <div className={`canvas-area`} onDragOver={(e) => { e.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={onDrop}>
+      <div ref={areaRef} className={`canvas-area ${pdfDoc ? 'has-page' : ''}`} onDragOver={(e) => { e.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={onDrop}>
         {!pdfDoc ? (
           <div className={`canvas-empty ${dragOver ? 'dragover' : ''}`}>
             <div className="drop-zone">
@@ -1059,6 +1105,7 @@ function App({ active, mode, setMode, lang, setLang }) {
               <h2>{t('emptyTitle')}</h2>
               <p>{t('emptyText')}</p>
               <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}><Icon.Upload />{t('choosePdf')}</button>
+              <button className="btn sample-btn" onClick={loadSample}>{t('trySample')}</button>
               <div className="formats">{t('emptyNote')}</div>
             </div>
           </div>
@@ -1079,10 +1126,10 @@ function App({ active, mode, setMode, lang, setLang }) {
 
       <div className="pages-strip">
         {pdfDoc && Array.from({ length: totalPages }).map((_, i) => (
-          <div key={i} className={`page-thumb ${currentPage === i+1 ? 'active' : ''}`}
+          <button type="button" key={i} aria-current={currentPage === i+1 ? 'page' : undefined} className={`page-thumb ${currentPage === i+1 ? 'active' : ''}`}
             onClick={() => { setCurrentPage(i+1); setSelectedId(null); }} title={`${t('page')} ${i+1}`}>
             {thumbs[i+1] && <img src={thumbs[i+1]} alt="" style={{ width:'100%', height:'100%', objectFit:'contain', display:'block' }} />}
-          </div>
+          </button>
         ))}
         {pdfDoc && (
           <div className="zoom-control">
@@ -1199,6 +1246,7 @@ function CollageView({ active, mode, setMode, lang, setLang }) {
           <button className="btn" onClick={() => fileRef.current?.click()}><Icon.Upload />{t('addPdf')}</button>
           <button className="btn btn-accent" onClick={onExport} disabled={!selection.length}><Icon.Download />{t('downloadMerged')}</button>
           <LangSwitch lang={lang} setLang={setLang} />
+          <GitHubLink />
         </div>
         <input ref={fileRef} type="file" accept="application/pdf" multiple className="hidden-input" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
       </div>
