@@ -23,7 +23,7 @@ Un editor di PDF che gira tutto nel browser. Apri un PDF, aggiungi testo, immagi
 
 - Posizione, dimensione, rotazione e opacità si possono scrivere come numeri
 - Annulla e ripristina, fino a 50 passi (`Ctrl+Z` / `Ctrl+Shift+Z`)
-- Miniature delle pagine, zoom dal 40% al 300%, stampa
+- Miniature delle pagine, zoom dal 20% al 300%, stampa
 - Funziona anche su pagine ruotate o già ritagliate
 
 **Collage**
@@ -31,7 +31,7 @@ Un editor di PDF che gira tutto nel browser. Apri un PDF, aggiungi testo, immagi
 - Carichi più PDF e scegli le pagine che ti servono
 - Le riordini trascinandole e scarichi un unico documento
 
-L'interfaccia è disponibile in italiano e in inglese.
+Funziona con mouse, tastiera e tocco, su computer, tablet e telefono. L'interfaccia è disponibile in italiano e in inglese.
 
 ## Uso in locale
 
@@ -53,4 +53,4 @@ Realizzato con React 18, PDF.js e pdf-lib. Tutta l'app è in `index.html`.
 
 - **Copri non cancella.** Il testo coperto resta nel file e si può ancora copiare. Non usarlo per nascondere dati riservati.
 - Il testo usa le tre famiglie di font standard del PDF (Helvetica, Times, Courier). I caratteri che non includono, come frecce o emoji, vengono segnalati prima dell'esportazione.
-- L'interfaccia è pensata per schermi da computer.
+- Sul telefono gli elementi hanno le maniglie solo agli angoli, non sui lati. Le misure esatte si possono scrivere come numeri.

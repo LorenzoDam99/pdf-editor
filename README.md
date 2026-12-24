@@ -23,7 +23,7 @@ A PDF editor that runs entirely in the browser. Open a PDF, add text, images and
 
 - Position, size, rotation and opacity can be set numerically
 - Undo and redo, up to 50 steps (`Ctrl+Z` / `Ctrl+Shift+Z`)
-- Page thumbnails, zoom from 40% to 300%, printing
+- Page thumbnails, zoom from 20% to 300%, printing
 - Works on rotated and already cropped pages
 
 **Collage**
@@ -31,7 +31,7 @@ A PDF editor that runs entirely in the browser. Open a PDF, add text, images and
 - Load several PDFs and pick the pages you need
 - Reorder them by drag and drop and download a single document
 
-The interface is available in English and Italian.
+It works with mouse, keyboard and touch, on computers, tablets and phones. The interface is available in English and Italian.
 
 ## Run it locally
 
@@ -53,4 +53,4 @@ Built with React 18, PDF.js and pdf-lib. The whole app is in `index.html`.
 
 - **Cover does not delete.** The covered text stays in the file and can still be copied. Do not use it to hide confidential data.
 - Text uses the three standard PDF font families (Helvetica, Times, Courier). Characters they do not include, such as arrows or emoji, are reported before the export.
-- The interface is designed for desktop screens.
+- On phones there are no resize handles on the sides of an element, only on the corners. Exact sizes can be typed in.
