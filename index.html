@@ -42,6 +42,8 @@ input, select, textarea { font-family:inherit; }
 .topbar .logo-mark { width:26px; height:26px; border-radius:7px; background:var(--ink); color:var(--bg-elev); display:grid; place-items:center; font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.5px; }
 .topbar .file-name { display:flex; align-items:center; gap:8px; padding:6px 12px; border-left:1px solid var(--line); margin-left:4px; color:var(--ink-2); font-size:13px; min-width:0; }
 .topbar .file-name .truncate { max-width:280px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.topbar .file-name svg { width:16px; height:16px; flex-shrink:0; }
+.topbar .file-name > span { white-space:nowrap; }
 .topbar .spacer { flex:1; }
 .topbar .actions { display:flex; gap:6px; align-items:center; }
 .icon-btn { width:32px; height:32px; display:grid; place-items:center; background:transparent; border:1px solid transparent; border-radius:8px; color:var(--ink-2); transition:all 0.12s ease; }
@@ -79,9 +81,9 @@ input, select, textarea { font-family:inherit; }
 .obj { position:absolute; user-select:none; cursor:move; outline:1px solid transparent; transition:outline-color 0.1s ease; }
 .obj.is-selected { outline:1.5px solid var(--accent); outline-offset:0; z-index:10; }
 .obj:hover:not(.is-selected) { outline-color:oklch(80% 0.05 250); }
-.obj-image img, .obj-image .ph { width:100%; height:100%; display:block; object-fit:contain; pointer-events:none; }
+.obj-image img, .obj-image .ph { width:100%; height:100%; display:block; object-fit:fill; pointer-events:none; }
 .obj-image .ph { background:repeating-linear-gradient(135deg,#f0eee9,#f0eee9 8px,#e8e6e0 8px,#e8e6e0 16px); display:grid; place-items:center; font-family:var(--font-mono); font-size:10px; color:var(--ink-3); }
-.obj-text { display:flex; align-items:flex-start; white-space:pre-wrap; word-break:break-word; overflow:hidden; }
+.obj-text { display:flex; align-items:flex-start; white-space:pre-wrap; word-break:break-word; }
 .obj-text .text-inner { width:100%; outline:none; background:transparent; border:none; padding:0; margin:0; font:inherit; color:inherit; resize:none; white-space:pre-wrap; pointer-events:none; }
 .obj-text.is-editing .text-inner { pointer-events:auto; cursor:text; }
 .obj-erase { background:white; }
@@ -111,8 +113,11 @@ input, select, textarea { font-family:inherit; }
 .textarea { height:auto; min-height:64px; padding:8px 10px; font-family:var(--font-sans); resize:vertical; }
 .input:focus, .select:focus, .textarea:focus { border-color:var(--accent); }
 .input.num { font-variant-numeric:tabular-nums; }
+.right-panel .btn { justify-content:center; }
 .row { display:flex; gap:8px; }
 .row > * { flex:1; min-width:0; }
+.row .field { margin-bottom:8px; }
+.row .field:not(:only-child) label { width:12px; }
 .color-swatch-row { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-bottom:8px; }
 .color-swatch { aspect-ratio:1/1; border-radius:6px; border:1px solid var(--line); cursor:pointer; position:relative; transition:transform 0.12s ease; }
 .color-swatch:hover { transform:scale(1.08); }
@@ -145,6 +150,7 @@ input, select, textarea { font-family:inherit; }
 .loading .box { background:var(--bg-elev); padding:28px 36px; border-radius:var(--radius-lg); box-shadow:var(--shadow); text-align:center; }
 .spinner { width:28px; height:28px; border:3px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin 0.7s linear infinite; margin:0 auto 14px; }
 @keyframes spin { to { transform:rotate(360deg); } }
+.toast { max-width:min(560px, calc(100vw - 32px)); }
 .toast-wrap { position:fixed; bottom:calc(var(--pages-h) + 16px); left:50%; transform:translateX(-50%); z-index:200; pointer-events:none; display:flex; flex-direction:column; gap:8px; align-items:center; }
 .toast { background:var(--ink); color:var(--bg-elev); padding:10px 16px; border-radius:10px; font-size:13px; box-shadow:var(--shadow); pointer-events:auto; animation:slide-up 0.2s ease; display:flex; align-items:center; gap:10px; }
 .toast.success { background:oklch(40% 0.12 145); }
@@ -160,6 +166,7 @@ input, select, textarea { font-family:inherit; }
 .mode-switch { display:flex; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:2px; gap:2px; }
 .mode-switch button { height:26px; padding:0 12px; border:none; background:transparent; border-radius:7px; font-size:12.5px; font-weight:500; color:var(--ink-2); transition:all 0.12s ease; }
 .mode-switch button:hover:not(.active) { color:var(--ink); }
+.lang-switch button { padding:0 9px; }
 .mode-switch button.active { background:var(--bg-elev); color:var(--ink); box-shadow:var(--shadow-sm); }
 .collage { display:grid; grid-template-rows:var(--topbar-h) 1fr; height:100vh; }
 .collage > .topbar { grid-area:auto; } /* reset .app's grid-area:top so it lands in row 1 here */
@@ -219,8 +226,8 @@ input, select, textarea { font-family:inherit; }
 <body>
   <div id="root"></div>
 
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
@@ -230,11 +237,91 @@ input, select, textarea { font-family:inherit; }
     window.dispatchEvent(new Event('pdfjs-ready'));
   </script>
 
+  <!-- traduzioni -->
+  <script>
+const I18N = {
+  it: {
+    appTitle: 'Editor PDF', edit: 'modifica', edits: 'modifiche',
+    undo: 'Annulla (Ctrl+Z)', redo: 'Ripristina (Ctrl+Shift+Z)',
+    openPdf: 'Apri PDF', openOther: 'Apri altro', print: 'Stampa', downloadPdf: 'Scarica PDF', download: 'Scarica',
+    tool_select: 'Seleziona', tool_text: 'Testo', tool_image: 'Immagine', tool_rect: 'Forma', tool_erase: 'Copri', tool_crop: 'Ritaglia',
+    emptyTitle: 'Carica un PDF per iniziare', emptyText: 'Trascina un file qui oppure clicca per selezionarlo dal computer.',
+    choosePdf: 'Seleziona PDF', emptyNote: 'PDF · resta sul tuo dispositivo',
+    page: 'Pagina', pageLower: 'pagina', pagesLower: 'pagine', files: 'file', imagePlaceholder: 'immagine', defaultText: 'Testo',
+    loadingPdf: 'Caricamento PDF…', loadingExport: 'Generazione PDF…', loadingPrint: 'Preparazione stampa…', loadingMerge: 'Creazione PDF combinato…',
+    pdfLoaded: 'PDF caricato', pdfLoadError: 'Errore nel caricamento del PDF', pdfExported: 'PDF esportato',
+    exportError: "Errore durante l'esportazione", printError: 'Errore durante la stampa',
+    badChars: 'Pagina {page}: i font del PDF non supportano {chars}. Sostituisci questi caratteri e riprova.',
+    fileSuffix: 'modificato', fileDefault: 'documento',
+    document: 'Documento', noPdf: 'Nessun PDF caricato', loadToStart: 'Carica un file per iniziare',
+    nothingSelected: 'Nessun elemento selezionato', nothingSelectedHint: 'Seleziona uno strumento o clicca un elemento per modificarlo',
+    cropArea: 'Area di ritaglio', cropHint: 'Solo la parte selezionata sarà visibile nel PDF esportato.', removeCrop: 'Rimuovi ritaglio',
+    widthShort: 'L', heightShort: 'A', positionSize: 'Posizione e dimensione', rotation: 'Rotazione', opacity: 'Opacità',
+    text: 'Testo', textPlaceholder: 'Inserisci il testo…', font: 'Carattere', fontSize: 'Corpo', textColor: 'Colore testo',
+    fill: 'Riempimento', border: 'Bordo', thickness: 'Spessore',
+    erase: 'Copertura', eraseHint: "Quest'area copre il contenuto sottostante con un colore pieno.",
+    eraseWarning: 'Il testo coperto resta nel file e si può ancora copiare: non usarla per nascondere dati riservati.', eraseColor: 'Colore copertura',
+    image: 'Immagine', noImage: 'Nessuna immagine caricata.', replaceImage: 'Sostituisci immagine', uploadImage: 'Carica immagine',
+    actions: 'Azioni', duplicate: 'Duplica', deleteItem: 'Elimina elemento', color: 'Colore',
+    addPdf: 'Aggiungi PDF', downloadMerged: 'Scarica PDF combinato', pdfAdded: 'PDF aggiunto', pdfsAdded: '{n} PDF aggiunti',
+    merged: 'PDF combinato scaricato', mergeError: 'Errore durante la creazione del PDF',
+    collageTitle: 'Crea un collage di PDF', collageText: 'Aggiungi due o più PDF, poi scegli le pagine che ti servono e in che ordine per comporre un nuovo documento.',
+    collageNote: 'PDF · tutto resta sul tuo dispositivo', removeFile: 'Rimuovi questo file', addPage: 'Aggiungi pagina {n}',
+    mergedDoc: 'Documento combinato', mergedEmpty: "Clicca le pagine a sinistra per aggiungerle qui, nell'ordine che preferisci.",
+    removedFile: 'File rimosso', moveUp: 'Sposta su', moveDown: 'Sposta giù', remove: 'Rimuovi', clear: 'Svuota',
+  },
+  en: {
+    appTitle: 'PDF Editor', edit: 'edit', edits: 'edits',
+    undo: 'Undo (Ctrl+Z)', redo: 'Redo (Ctrl+Shift+Z)',
+    openPdf: 'Open PDF', openOther: 'Open another', print: 'Print', downloadPdf: 'Download PDF', download: 'Download',
+    tool_select: 'Select', tool_text: 'Text', tool_image: 'Image', tool_rect: 'Shape', tool_erase: 'Cover', tool_crop: 'Crop',
+    emptyTitle: 'Load a PDF to get started', emptyText: 'Drop a file here or click to pick one from your computer.',
+    choosePdf: 'Choose PDF', emptyNote: 'PDF · stays on your device',
+    page: 'Page', pageLower: 'page', pagesLower: 'pages', files: 'files', imagePlaceholder: 'image', defaultText: 'Text',
+    loadingPdf: 'Loading PDF…', loadingExport: 'Generating PDF…', loadingPrint: 'Preparing to print…', loadingMerge: 'Building the combined PDF…',
+    pdfLoaded: 'PDF loaded', pdfLoadError: 'Could not load the PDF', pdfExported: 'PDF exported',
+    exportError: 'Export failed', printError: 'Printing failed',
+    badChars: 'Page {page}: the PDF fonts do not support {chars}. Replace these characters and try again.',
+    fileSuffix: 'edited', fileDefault: 'document',
+    document: 'Document', noPdf: 'No PDF loaded', loadToStart: 'Load a file to get started',
+    nothingSelected: 'Nothing selected', nothingSelectedHint: 'Pick a tool, or click an element to edit it',
+    cropArea: 'Crop area', cropHint: 'Only the selected area will be visible in the exported PDF.', removeCrop: 'Remove crop',
+    widthShort: 'W', heightShort: 'H', positionSize: 'Position and size', rotation: 'Rotation', opacity: 'Opacity',
+    text: 'Text', textPlaceholder: 'Enter some text…', font: 'Font', fontSize: 'Size', textColor: 'Text color',
+    fill: 'Fill', border: 'Border', thickness: 'Thickness',
+    erase: 'Cover', eraseHint: 'This area covers the content underneath with a solid color.',
+    eraseWarning: 'The covered text stays in the file and can still be copied: do not use it to hide confidential data.', eraseColor: 'Cover color',
+    image: 'Image', noImage: 'No image loaded.', replaceImage: 'Replace image', uploadImage: 'Upload image',
+    actions: 'Actions', duplicate: 'Duplicate', deleteItem: 'Delete element', color: 'Color',
+    addPdf: 'Add PDF', downloadMerged: 'Download combined PDF', pdfAdded: 'PDF added', pdfsAdded: '{n} PDFs added',
+    merged: 'Combined PDF downloaded', mergeError: 'Could not create the PDF',
+    collageTitle: 'Create a PDF collage', collageText: 'Add two or more PDFs, then pick the pages you need, in any order, to build a new document.',
+    collageNote: 'PDF · everything stays on your device', removeFile: 'Remove this file', addPage: 'Add page {n}',
+    mergedDoc: 'Combined document', mergedEmpty: 'Click the pages on the left to add them here, in the order you like.',
+    removedFile: 'Removed file', moveUp: 'Move up', moveDown: 'Move down', remove: 'Remove', clear: 'Clear',
+  },
+};
+let currentLang = (() => {
+  try { const saved = localStorage.getItem('lang'); if (I18N[saved]) return saved; } catch {}
+  return (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en';
+})();
+const t = (key, vars) => (I18N[currentLang][key] ?? key).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
+const applyLang = (lang) => {
+  currentLang = lang;
+  try { localStorage.setItem('lang', lang); } catch {}
+  document.documentElement.lang = lang;
+  document.title = t('appTitle');
+};
+document.documentElement.lang = currentLang;
+document.title = t('appTitle');
+  </script>
+
   <!-- utils -->
   <script>
 const newId = () => 'o_' + Math.random().toString(36).slice(2, 9);
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const hexToRgb = (hex) => {
+  if (!/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return { r: 0, g: 0, b: 0 }; // codice colore incompleto
   const h = hex.replace('#', '');
   const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
   return { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
@@ -265,7 +352,7 @@ const loadHTMLImage = (src) => new Promise((resolve, reject) => {
 const defaultObject = (type, x, y) => {
   const id = newId();
   const base = { id, type, x, y, w: 100, h: 100, rotation: 0, opacity: 1 };
-  if (type === 'text') return { ...base, w: 220, h: 60, text: 'Testo', fontSize: 24, fontFamily: 'Helvetica', bold: false, italic: false, align: 'left', color: '#1a1a1a' };
+  if (type === 'text') return { ...base, w: 220, h: 60, text: t('defaultText'), fontSize: 24, fontFamily: 'Helvetica', bold: false, italic: false, align: 'left', color: '#1a1a1a' };
   if (type === 'rect') return { ...base, w: 160, h: 100, fill: '#1f2937', stroke: 'none', strokeWidth: 0 };
   if (type === 'erase') return { ...base, w: 160, h: 60, fill: '#ffffff' };
   if (type === 'image') return { ...base, w: 200, h: 140, src: null, name: '' };
@@ -318,32 +405,57 @@ const Icon = {
 window.Icon = Icon;
 
 // ===== PDF EXPORT =====
-async function exportEditedPdf({ originalBytes, pageEdits, pageDimsMap, cropMap }) {
+// Gli oggetti sono salvati in punti pagina, con origine in alto a sinistra della
+// pagina COME SI VEDE (rotazione e ritaglio del PDF già applicati). Qui si torna
+// alle coordinate del PDF: origine in basso a sinistra, pagina non ruotata.
+function pageGeometry(page) {
+  const { x: bx, y: by, width: W, height: H } = page.getCropBox();
+  const rot = ((page.getRotation().angle % 360) + 360) % 360;
+  const toPdf = (vx, vy) => {
+    if (rot === 90) return { x: bx + vy, y: by + vx };
+    if (rot === 180) return { x: bx + W - vx, y: by + vy };
+    if (rot === 270) return { x: bx + W - vy, y: by + H - vx };
+    return { x: bx + vx, y: by + H - vy };
+  };
+  return { rot, toPdf };
+}
+
+// Distanza fra il bordo alto della riga e la linea di base, in proporzione al
+// corpo: è quella che usa il browser con interlinea 1.2.
+const BASELINE = { 'Helvetica': 0.947, 'Times-Roman': 0.938, 'Courier': 0.867 };
+
+function wrapText(text, font, size, maxW) {
+  const width = (str) => font.widthOfTextAtSize(str, size);
+  const lines = [];
+  for (const paragraph of text.split('\n')) {
+    let line = '';
+    let first = true;
+    for (let word of paragraph.split(' ')) {
+      const joined = first ? word : line + ' ' + word;
+      first = false;
+      if (width(joined) <= maxW) { line = joined; continue; }
+      if (line) { lines.push(line); line = ''; }
+      // Parola più larga del riquadro: va spezzata, come fa il browser
+      while (word.length > 1 && width(word) > maxW) {
+        let n = word.length - 1;
+        while (n > 1 && width(word.slice(0, n)) > maxW) n--;
+        lines.push(word.slice(0, n));
+        word = word.slice(n);
+      }
+      line = word;
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+async function exportEditedPdf({ originalBytes, pageEdits, cropMap }) {
   const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
   const hexToPdfRgb = (hex) => { const c = window.PDFEdUtils.hexToRgb(hex); return rgb(c.r, c.g, c.b); };
   const pickFont = (family, bold, italic) => {
     if (family === 'Times-Roman') { if (bold && italic) return StandardFonts.TimesRomanBoldItalic; if (bold) return StandardFonts.TimesRomanBold; if (italic) return StandardFonts.TimesRomanItalic; return StandardFonts.TimesRoman; }
     if (family === 'Courier') { if (bold && italic) return StandardFonts.CourierBoldOblique; if (bold) return StandardFonts.CourierBold; if (italic) return StandardFonts.CourierOblique; return StandardFonts.Courier; }
     if (bold && italic) return StandardFonts.HelveticaBoldOblique; if (bold) return StandardFonts.HelveticaBold; if (italic) return StandardFonts.HelveticaOblique; return StandardFonts.Helvetica;
-  };
-  const drawWrappedText = (page, text, font, fontSize, x, yTop, w, color, align, pageH) => {
-    const lines = [];
-    for (const p of (text || '').split('\n')) {
-      if (!p) { lines.push(''); continue; }
-      const words = p.split(' '); let line = '';
-      for (const word of words) { const test = line ? line + ' ' + word : word; if (font.widthOfTextAtSize(test, fontSize) > w && line) { lines.push(line); line = word; } else { line = test; } }
-      if (line) lines.push(line);
-    }
-    const lineHeight = fontSize * 1.2, ascent = fontSize * 0.85;
-    let yCursor = pageH - yTop - ascent;
-    for (const ln of lines) {
-      const lw = font.widthOfTextAtSize(ln, fontSize);
-      let xLine = x;
-      if (align === 'center') xLine = x + (w - lw) / 2;
-      else if (align === 'right') xLine = x + (w - lw);
-      page.drawText(ln, { x: xLine, y: yCursor, size: fontSize, font, color });
-      yCursor -= lineHeight;
-    }
   };
   const embedImageFromSrc = async (pdfDoc, src) => {
     let bytes, mime;
@@ -361,49 +473,66 @@ async function exportEditedPdf({ originalBytes, pageEdits, pageDimsMap, cropMap 
   const pages = pdfDoc.getPages();
   for (let i = 0; i < pages.length; i++) {
     const pageNum = i + 1, page = pages[i];
-    const { width: pageW, height: pageH } = page.getSize();
-    const dims = pageDimsMap[pageNum];
-    const scaleR = dims ? (dims.renderW / pageW) : 1;
+    const { rot, toPdf } = pageGeometry(page);
     for (const o of (pageEdits[pageNum] || [])) {
-      const px = o.x / scaleR, py = o.y / scaleR, pw = o.w / scaleR, ph = o.h / scaleR;
-      const pdfYBottom = pageH - (py + ph), opacity = o.opacity ?? 1, rotation = -(o.rotation || 0);
+      const opacity = o.opacity ?? 1;
+      // Nell'editor si ruota attorno al centro, pdf-lib ruota attorno al punto di
+      // partenza: calcolo dove finisce quel punto e disegno da lì.
+      const a = (o.rotation || 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+      const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+      const local = (lx, ly) => {
+        const dx = lx - o.w / 2, dy = ly - o.h / 2;
+        return toPdf(cx + dx * cos - dy * sin, cy + dx * sin + dy * cos);
+      };
+      const rotate = degrees(rot - (o.rotation || 0));
       if (o.type === 'rect' || o.type === 'erase') {
         const fill = o.fill || (o.type === 'erase' ? '#ffffff' : '#000000');
-        const opts = { x: px, y: pdfYBottom, width: pw, height: ph, color: hexToPdfRgb(fill), opacity };
-        if (o.stroke && o.stroke !== 'none' && o.strokeWidth > 0) { opts.borderColor = hexToPdfRgb(o.stroke); opts.borderWidth = o.strokeWidth / scaleR; }
-        if (o.rotation) opts.rotate = degrees(rotation);
+        const border = o.stroke && o.stroke !== 'none' && o.strokeWidth > 0 ? Math.min(o.strokeWidth, o.w, o.h) : 0;
+        // Il bordo dell'editor sta dentro il riquadro, quello del PDF a cavallo
+        const opts = { ...local(border / 2, o.h - border / 2), width: o.w - border, height: o.h - border, rotate, color: hexToPdfRgb(fill), opacity };
+        if (border) { opts.borderColor = hexToPdfRgb(o.stroke); opts.borderWidth = border; opts.borderOpacity = opacity; }
         page.drawRectangle(opts);
       } else if (o.type === 'text') {
-        const fontKey = pickFont(o.fontFamily, o.bold, o.italic);
-        const font = await ensureFont(fontKey);
-        drawWrappedText(page, o.text, font, o.fontSize / scaleR, px, py, pw, hexToPdfRgb(o.color || '#000'), o.align || 'left', pageH);
+        const font = await ensureFont(pickFont(o.fontFamily, o.bold, o.italic));
+        const text = (o.text || '').replace(/\r\n?/g, '\n').replace(/\t/g, '    ');
+        const bad = [...new Set(text.replace(/\n/g, ''))].filter(ch => { try { font.encodeText(ch); return false; } catch { return true; } });
+        if (bad.length) throw Object.assign(new Error('unsupported characters'), { badChars: bad, page: pageNum });
+        const color = hexToPdfRgb(o.color || '#000000');
+        wrapText(text, font, o.fontSize, o.w).forEach((ln, row) => {
+          if (!ln) return;
+          const free = o.w - font.widthOfTextAtSize(ln, o.fontSize);
+          const lx = o.align === 'center' ? free / 2 : o.align === 'right' ? free : 0;
+          const ly = (row * 1.2 + (BASELINE[o.fontFamily] || 0.947)) * o.fontSize;
+          page.drawText(ln, { ...local(lx, ly), size: o.fontSize, font, color, opacity, rotate });
+        });
       } else if (o.type === 'image' && o.src) {
         const img = await embedImageFromSrc(pdfDoc, o.src);
-        const opts = { x: px, y: pdfYBottom, width: pw, height: ph, opacity };
-        if (o.rotation) opts.rotate = degrees(rotation);
-        page.drawImage(img, opts);
+        page.drawImage(img, { ...local(0, o.h), width: o.w, height: o.h, rotate, opacity });
       }
     }
     const crop = cropMap[pageNum];
-    if (crop) { const cx = crop.x/scaleR, cy = crop.y/scaleR, cw = crop.w/scaleR, ch = crop.h/scaleR; page.setCropBox(cx, pageH-(cy+ch), cw, ch); }
+    if (crop) {
+      const p = toPdf(crop.x, crop.y), q = toPdf(crop.x + crop.w, crop.y + crop.h);
+      page.setCropBox(Math.min(p.x, q.x), Math.min(p.y, q.y), Math.abs(q.x - p.x), Math.abs(q.y - p.y));
+    }
   }
   return await pdfDoc.save();
 }
 window.exportEditedPdf = exportEditedPdf;
 
 // ===== CANVAS VIEW =====
-function ObjectView({ obj, selected, isEditingText, onPointerDown, onHandleDown, onTextChange, onStartEdit, onEndEdit }) {
-  const style = { left: obj.x, top: obj.y, width: obj.w, height: obj.h, transform: obj.rotation ? `rotate(${obj.rotation}deg)` : undefined, opacity: obj.opacity ?? 1 };
+function ObjectView({ obj, zoom, selected, isEditingText, onPointerDown, onHandleDown, onTextChange, onStartEdit, onEndEdit }) {
+  const style = { left: obj.x * zoom, top: obj.y * zoom, width: obj.w * zoom, height: obj.h * zoom, transform: obj.rotation ? `rotate(${obj.rotation}deg)` : undefined, opacity: obj.opacity ?? 1 };
   let inner = null;
   if (obj.type === 'text') {
-    Object.assign(style, { fontSize: obj.fontSize, fontFamily: obj.fontFamily, color: obj.color, fontWeight: obj.bold ? 700 : 400, fontStyle: obj.italic ? 'italic' : 'normal', textAlign: obj.align, lineHeight: 1.2 });
+    Object.assign(style, { fontSize: obj.fontSize * zoom, fontFamily: obj.fontFamily, color: obj.color, fontWeight: obj.bold ? 700 : 400, fontStyle: obj.italic ? 'italic' : 'normal', textAlign: obj.align, lineHeight: 1.2 });
     inner = isEditingText
       ? <textarea className="text-inner" value={obj.text} autoFocus onChange={(e) => onTextChange(e.target.value)} onBlur={onEndEdit} style={{ textAlign: obj.align }} />
       : <div className="text-inner" style={{ textAlign: obj.align }}>{obj.text}</div>;
   } else if (obj.type === 'image') {
-    inner = obj.src ? <img src={obj.src} alt="" /> : <div className="ph">immagine</div>;
+    inner = obj.src ? <img src={obj.src} alt="" /> : <div className="ph">{t('imagePlaceholder')}</div>;
   } else if (obj.type === 'rect') {
-    Object.assign(style, { background: obj.fill, border: obj.stroke && obj.stroke !== 'none' ? `${obj.strokeWidth||1}px solid ${obj.stroke}` : 'none' });
+    Object.assign(style, { background: obj.fill, border: obj.stroke && obj.stroke !== 'none' && obj.strokeWidth > 0 ? `${obj.strokeWidth * zoom}px solid ${obj.stroke}` : 'none' });
   } else if (obj.type === 'erase') {
     Object.assign(style, { background: obj.fill || '#ffffff' });
   }
@@ -422,7 +551,7 @@ function ObjectView({ obj, selected, isEditingText, onPointerDown, onHandleDown,
   );
 }
 
-function CanvasView({ pdfDoc, currentPage, zoom, pageObjects, setPageObjects, onBeforeChange, selectedId, setSelectedId, tool, setTool, onAddObject, pageDims, setPageDims, cropRect, setCropRect }) {
+function CanvasView({ active, pdfDoc, currentPage, zoom, pageObjects, setPageObjects, onBeforeChange, selectedId, setSelectedId, tool, setTool, onAddObject, pageDims, setPageDims, cropRect, setCropRect }) {
   const { useEffect, useRef, useState } = React;
   const { computeSnap, defaultObject } = window.PDFEdUtils;
   const canvasRef = useRef(null);
@@ -435,7 +564,7 @@ function CanvasView({ pdfDoc, currentPage, zoom, pageObjects, setPageObjects, on
 
   useEffect(() => {
     if (!pdfDoc) return;
-    let cancelled = false;
+    let cancelled = false, task = null;
     (async () => {
       const page = await pdfDoc.getPage(currentPage);
       const viewport = page.getViewport({ scale: zoom });
@@ -448,14 +577,15 @@ function CanvasView({ pdfDoc, currentPage, zoom, pageObjects, setPageObjects, on
       canvas.style.width = viewport.width + 'px'; canvas.style.height = viewport.height + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, viewport.width, viewport.height);
-      await page.render({ canvasContext: ctx, viewport }).promise;
       const pdfViewport = page.getViewport({ scale: 1 });
-      setPageDims({ renderW: viewport.width, renderH: viewport.height, ptW: pdfViewport.width, ptH: pdfViewport.height, scale: zoom });
-    })();
-    return () => { cancelled = true; };
+      setPageDims({ ptW: pdfViewport.width, ptH: pdfViewport.height });
+      task = page.render({ canvasContext: ctx, viewport });
+      await task.promise;
+    })().catch(err => { if (!cancelled) console.error(err); });
+    return () => { cancelled = true; task?.cancel(); };
   }, [pdfDoc, currentPage, zoom]);
 
-  const getOverlayPoint = (e) => { const rect = overlayRef.current.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; };
+  const getOverlayPoint = (e) => { const rect = overlayRef.current.getBoundingClientRect(); return { x: (e.clientX - rect.left) / zoom, y: (e.clientY - rect.top) / zoom }; };
 
   const onOverlayPointerDown = (e) => {
     if (e.target !== overlayRef.current) return;
@@ -494,7 +624,7 @@ function CanvasView({ pdfDoc, currentPage, zoom, pageObjects, setPageObjects, on
         setPageObjects((prev) => prev.map((o) => {
           if (o.id !== dragging.id) return o;
           let nx = dragging.origX + dx, ny = dragging.origY + dy;
-          const snap = computeSnap({ ...o, x: nx, y: ny }, prev.filter(x => x.id !== dragging.id));
+          const snap = computeSnap({ ...o, x: nx, y: ny }, prev.filter(x => x.id !== dragging.id), 6 / zoom);
           nx += snap.dx; ny += snap.dy;
           setSnapGuides({ v: snap.guideV, h: snap.guideH });
           return { ...o, x: nx, y: ny };
@@ -518,7 +648,7 @@ function CanvasView({ pdfDoc, currentPage, zoom, pageObjects, setPageObjects, on
 
   useEffect(() => {
     const onKey = (e) => {
-      if (!selectedId || editingTextId) return;
+      if (!active || !selectedId || editingTextId) return;
       if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
       if (e.key === 'Delete' || e.key === 'Backspace') { onBeforeChange(); setPageObjects((prev) => prev.filter(o => o.id !== selectedId)); setSelectedId(null); e.preventDefault(); }
       else if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
@@ -530,25 +660,25 @@ function CanvasView({ pdfDoc, currentPage, zoom, pageObjects, setPageObjects, on
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedId, editingTextId]);
+  }, [active, selectedId, editingTextId]);
 
   if (!pdfDoc) return null;
   const cursor = tool === 'select' ? 'default' : (tool === 'text' ? 'text' : 'crosshair');
   return (
     <div className="page-stage" style={{ cursor }}>
-      <div className="page-status">Pagina {currentPage} · {Math.round(pageDims.ptW||0)}×{Math.round(pageDims.ptH||0)} pt · zoom {Math.round(zoom*100)}%</div>
+      <div className="page-status">{t('page')} {currentPage} · {Math.round(pageDims.ptW||0)}×{Math.round(pageDims.ptH||0)} pt · zoom {Math.round(zoom*100)}%</div>
       <canvas ref={canvasRef} />
       <div className="overlay" ref={overlayRef} onPointerDown={onOverlayPointerDown} onPointerMove={onOverlayPointerMove} onPointerUp={onOverlayPointerUp} style={{ cursor }}>
         {pageObjects.map((o) => (
-          <ObjectView key={o.id} obj={o} selected={o.id === selectedId} isEditingText={editingTextId === o.id}
+          <ObjectView key={o.id} obj={o} zoom={zoom} selected={o.id === selectedId} isEditingText={editingTextId === o.id}
             onPointerDown={onObjectPointerDown} onHandleDown={onHandlePointerDown}
             onTextChange={(text) => setPageObjects(prev => prev.map(x => x.id === o.id ? { ...x, text } : x))}
             onStartEdit={() => setEditingTextId(o.id)} onEndEdit={() => setEditingTextId(null)} />
         ))}
-        {cropRect && <div className="obj obj-crop" style={{ left: cropRect.x, top: cropRect.y, width: cropRect.w, height: cropRect.h }} />}
-        {drawing && drawing.w > 0 && <div className="draw-rect" style={{ left: drawing.x, top: drawing.y, width: drawing.w, height: drawing.h }} />}
-        {snapGuides.v != null && <div className="snap-guide v" style={{ left: snapGuides.v }} />}
-        {snapGuides.h != null && <div className="snap-guide h" style={{ top: snapGuides.h }} />}
+        {cropRect && <div className="obj obj-crop" style={{ left: cropRect.x * zoom, top: cropRect.y * zoom, width: cropRect.w * zoom, height: cropRect.h * zoom }} />}
+        {drawing && drawing.w > 0 && <div className="draw-rect" style={{ left: drawing.x * zoom, top: drawing.y * zoom, width: drawing.w * zoom, height: drawing.h * zoom }} />}
+        {snapGuides.v != null && <div className="snap-guide v" style={{ left: snapGuides.v * zoom }} />}
+        {snapGuides.h != null && <div className="snap-guide h" style={{ top: snapGuides.h * zoom }} />}
       </div>
     </div>
   );
@@ -559,7 +689,7 @@ window.CanvasView = CanvasView;
 const PRESET_COLORS = ['#1a1a1a','#ffffff','#dc2626','#ea580c','#ca8a04','#16a34a','#0891b2','#2563eb','#7c3aed','#c026d3','#db2777','#64748b','#a78bfa','#f59e0b','#10b981','#f43f5e'];
 const FONTS = ['Helvetica', 'Times-Roman', 'Courier'];
 
-function ColorBlock({ value, onChange, label = 'Colore' }) {
+function ColorBlock({ value, onChange, label = t('color') }) {
   return (
     <div className="panel-section" style={{ paddingTop: 14, paddingBottom: 14 }}>
       <h3>{label}</h3>
@@ -578,10 +708,10 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
   return (
     <div className="right-panel">
       <div className="doc-summary">
-        <div className="label">Documento</div>
-        <div className="filename" title={fileName || ''}>{fileName || 'Nessun PDF caricato'}</div>
+        <div className="label">{t('document')}</div>
+        <div className="filename" title={fileName || ''}>{fileName || t('noPdf')}</div>
         <div className="meta">
-          {pdfMeta ? `${totalPages} pagine · pagina ${currentPage}` : 'Carica un file per iniziare'}
+          {pdfMeta ? `${totalPages} ${t(totalPages === 1 ? 'pageLower' : 'pagesLower')} · ${t('pageLower')} ${currentPage}` : t('loadToStart')}
           {pageDims?.ptW ? ` · ${Math.round(pageDims.ptW)}×${Math.round(pageDims.ptH)} pt` : ''}
         </div>
       </div>
@@ -589,43 +719,43 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
         {!obj && !cropRect && (
           <div className="empty-prop">
             <div className="ic"><Icon.Cursor /></div>
-            <p>Nessun elemento selezionato</p>
-            <div className="hint">Seleziona uno strumento o clicca un elemento per modificarlo</div>
+            <p>{t('nothingSelected')}</p>
+            <div className="hint">{t('nothingSelectedHint')}</div>
           </div>
         )}
         {cropRect && !obj && (
           <div className="panel-section">
-            <h3>Area di ritaglio</h3>
-            <p style={{ margin:'0 0 12px', color:'var(--ink-3)', fontSize:12, lineHeight:1.5 }}>Solo la parte selezionata sarà visibile nel PDF esportato.</p>
+            <h3>{t('cropArea')}</h3>
+            <p style={{ margin:'0 0 12px', color:'var(--ink-3)', fontSize:12, lineHeight:1.5 }}>{t('cropHint')}</p>
             <div className="row">
               <div className="field"><label>X</label><input className="input num" type="number" value={Math.round(cropRect.x)} onChange={(e) => setCropRect({ ...cropRect, x: +e.target.value })} /></div>
               <div className="field"><label>Y</label><input className="input num" type="number" value={Math.round(cropRect.y)} onChange={(e) => setCropRect({ ...cropRect, y: +e.target.value })} /></div>
             </div>
             <div className="row">
-              <div className="field"><label>L</label><input className="input num" type="number" value={Math.round(cropRect.w)} onChange={(e) => setCropRect({ ...cropRect, w: +e.target.value })} /></div>
-              <div className="field"><label>A</label><input className="input num" type="number" value={Math.round(cropRect.h)} onChange={(e) => setCropRect({ ...cropRect, h: +e.target.value })} /></div>
+              <div className="field"><label>{t('widthShort')}</label><input className="input num" type="number" value={Math.round(cropRect.w)} onChange={(e) => setCropRect({ ...cropRect, w: +e.target.value })} /></div>
+              <div className="field"><label>{t('heightShort')}</label><input className="input num" type="number" value={Math.round(cropRect.h)} onChange={(e) => setCropRect({ ...cropRect, h: +e.target.value })} /></div>
             </div>
-            <button className="delete-btn" style={{ marginTop: 10 }} onClick={() => setCropRect(null)}><Icon.X /> Rimuovi ritaglio</button>
+            <button className="delete-btn" style={{ marginTop: 10 }} onClick={() => setCropRect(null)}><Icon.X /> {t('removeCrop')}</button>
           </div>
         )}
         {obj && (
           <>
             <div className="panel-section">
-              <h3>Posizione e dimensione</h3>
+              <h3>{t('positionSize')}</h3>
               <div className="row">
                 <div className="field"><label>X</label><input className="input num" type="number" value={Math.round(obj.x)} onChange={(e) => onUpdate({ x: +e.target.value })} /></div>
                 <div className="field"><label>Y</label><input className="input num" type="number" value={Math.round(obj.y)} onChange={(e) => onUpdate({ y: +e.target.value })} /></div>
               </div>
               <div className="row">
-                <div className="field"><label>L</label><input className="input num" type="number" value={Math.round(obj.w)} onChange={(e) => onUpdate({ w: Math.max(4, +e.target.value) })} /></div>
-                <div className="field"><label>A</label><input className="input num" type="number" value={Math.round(obj.h)} onChange={(e) => onUpdate({ h: Math.max(4, +e.target.value) })} /></div>
+                <div className="field"><label>{t('widthShort')}</label><input className="input num" type="number" value={Math.round(obj.w)} onChange={(e) => onUpdate({ w: Math.max(4, +e.target.value) })} /></div>
+                <div className="field"><label>{t('heightShort')}</label><input className="input num" type="number" value={Math.round(obj.h)} onChange={(e) => onUpdate({ h: Math.max(4, +e.target.value) })} /></div>
               </div>
               <div className="field">
-                <label>Rotazione</label>
+                <label>{t('rotation')}</label>
                 <input className="input num" type="number" value={Math.round(obj.rotation || 0)} onChange={(e) => onUpdate({ rotation: +e.target.value })} />
               </div>
               <div className="field">
-                <label>Opacità</label>
+                <label>{t('opacity')}</label>
                 <input type="range" min="0" max="1" step="0.01" value={obj.opacity ?? 1} onChange={(e) => onUpdate({ opacity: +e.target.value })} style={{ flex: 1 }} />
                 <span style={{ fontFamily:'var(--font-mono)', fontSize:12, color:'var(--ink-3)', minWidth:32, textAlign:'right' }}>{Math.round((obj.opacity ?? 1) * 100)}%</span>
               </div>
@@ -633,11 +763,11 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
             {obj.type === 'text' && (
               <>
                 <div className="panel-section">
-                  <h3>Testo</h3>
-                  <textarea className="textarea" value={obj.text} onChange={(e) => onUpdate({ text: e.target.value })} placeholder="Inserisci il testo..." />
+                  <h3>{t('text')}</h3>
+                  <textarea className="textarea" value={obj.text} onChange={(e) => onUpdate({ text: e.target.value })} placeholder={t('textPlaceholder')} />
                   <div className="row" style={{ marginTop: 10 }}>
                     <div className="field" style={{ marginBottom: 0 }}>
-                      <label>Carattere</label>
+                      <label>{t('font')}</label>
                       <select className="select" value={obj.fontFamily} onChange={(e) => onUpdate({ fontFamily: e.target.value })}>
                         {FONTS.map(f => <option key={f} value={f}>{f}</option>)}
                       </select>
@@ -645,7 +775,7 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
                   </div>
                   <div className="row" style={{ marginTop: 8 }}>
                     <div className="field" style={{ marginBottom: 0 }}>
-                      <label>Corpo</label>
+                      <label>{t('fontSize')}</label>
                       <input className="input num" type="number" min="6" max="200" value={obj.fontSize} onChange={(e) => onUpdate({ fontSize: +e.target.value })} />
                     </div>
                   </div>
@@ -659,16 +789,16 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
                     ))}
                   </div>
                 </div>
-                <ColorBlock value={obj.color} onChange={(c) => onUpdate({ color: c })} label="Colore testo" />
+                <ColorBlock value={obj.color} onChange={(c) => onUpdate({ color: c })} label={t('textColor')} />
               </>
             )}
             {obj.type === 'rect' && (
               <>
-                <ColorBlock value={obj.fill} onChange={(c) => onUpdate({ fill: c })} label="Riempimento" />
+                <ColorBlock value={obj.fill} onChange={(c) => onUpdate({ fill: c })} label={t('fill')} />
                 <div className="panel-section">
-                  <h3>Bordo</h3>
+                  <h3>{t('border')}</h3>
                   <div className="field">
-                    <label>Spessore</label>
+                    <label>{t('thickness')}</label>
                     <input className="input num" type="number" min="0" max="20" value={obj.strokeWidth || 0} onChange={(e) => onUpdate({ strokeWidth: +e.target.value, stroke: +e.target.value > 0 && (!obj.stroke || obj.stroke === 'none') ? '#1a1a1a' : obj.stroke })} />
                   </div>
                   {(obj.strokeWidth || 0) > 0 && (
@@ -683,36 +813,37 @@ function PropertiesPanel({ fileName, pdfMeta, currentPage, totalPages, obj, onUp
             {obj.type === 'erase' && (
               <>
                 <div className="panel-section">
-                  <h3>Cancellazione</h3>
-                  <p style={{ margin:0, color:'var(--ink-3)', fontSize:12, lineHeight:1.5 }}>Quest'area copre il contenuto sottostante con un colore pieno.</p>
+                  <h3>{t('erase')}</h3>
+                  <p style={{ margin:0, color:'var(--ink-3)', fontSize:12, lineHeight:1.5 }}>{t('eraseHint')}</p>
+                  <p style={{ margin:'8px 0 0', color:'var(--danger)', fontSize:12, lineHeight:1.5 }}>{t('eraseWarning')}</p>
                 </div>
-                <ColorBlock value={obj.fill || '#ffffff'} onChange={(c) => onUpdate({ fill: c })} label="Colore copertura" />
+                <ColorBlock value={obj.fill || '#ffffff'} onChange={(c) => onUpdate({ fill: c })} label={t('eraseColor')} />
               </>
             )}
             {obj.type === 'image' && (
               <div className="panel-section">
-                <h3>Immagine</h3>
+                <h3>{t('image')}</h3>
                 {obj.src ? (
                   <div style={{ marginBottom:10, padding:8, border:'1px solid var(--line)', borderRadius:8, display:'flex', alignItems:'center', gap:10 }}>
                     <img src={obj.src} alt="" style={{ width:40, height:40, objectFit:'cover', borderRadius:6 }} />
                     <div style={{ minWidth:0, flex:1 }}>
-                      <div style={{ fontSize:12, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{obj.name || 'immagine'}</div>
-                      <div style={{ fontSize:11, color:'var(--ink-3)', fontFamily:'var(--font-mono)' }}>{Math.round(obj.w)}×{Math.round(obj.h)} px</div>
+                      <div style={{ fontSize:12, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{obj.name || t('imagePlaceholder')}</div>
+                      <div style={{ fontSize:11, color:'var(--ink-3)', fontFamily:'var(--font-mono)' }}>{Math.round(obj.w)}×{Math.round(obj.h)} pt</div>
                     </div>
                   </div>
-                ) : <p style={{ margin:'0 0 10px', color:'var(--ink-3)', fontSize:12 }}>Nessuna immagine caricata.</p>}
+                ) : <p style={{ margin:'0 0 10px', color:'var(--ink-3)', fontSize:12 }}>{t('noImage')}</p>}
                 <label className="btn" style={{ width:'100%', justifyContent:'center', cursor:'pointer' }}>
-                  <Icon.Upload />{obj.src ? 'Sostituisci immagine' : 'Carica immagine'}
+                  <Icon.Upload />{obj.src ? t('replaceImage') : t('uploadImage')}
                   <input type="file" accept="image/*" className="hidden-input" onChange={async (e) => { const file = e.target.files?.[0]; if (!file) return; const url = await window.PDFEdUtils.fileToDataURL(file); onUpdate({ src: url, name: file.name }); }} />
                 </label>
               </div>
             )}
             <div className="panel-section">
-              <h3>Azioni</h3>
+              <h3>{t('actions')}</h3>
               <div style={{ display:'flex', gap:8, marginBottom:8 }}>
-                <button className="btn" style={{ flex:1 }} onClick={onDuplicate}>Duplica</button>
+                <button className="btn" style={{ flex:1 }} onClick={onDuplicate}>{t('duplicate')}</button>
               </div>
-              <button className="delete-btn" onClick={onDelete}><Icon.Trash /> Elimina elemento</button>
+              <button className="delete-btn" onClick={onDelete}><Icon.Trash /> {t('deleteItem')}</button>
             </div>
           </>
         )}
@@ -724,15 +855,21 @@ window.PropertiesPanel = PropertiesPanel;
 
 // ===== MAIN APP =====
 const TOOLS = [
-  { id: 'select', label: 'Seleziona', shortcut: 'V', icon: () => <Icon.Cursor /> },
-  { id: 'text',   label: 'Testo',     shortcut: 'T', icon: () => <Icon.Text /> },
-  { id: 'image',  label: 'Immagine',  shortcut: 'I', icon: () => <Icon.Image /> },
-  { id: 'rect',   label: 'Forma',     shortcut: 'R', icon: () => <Icon.Rect /> },
-  { id: 'erase',  label: 'Cancella',  shortcut: 'E', icon: () => <Icon.Erase /> },
-  { id: 'crop',   label: 'Ritaglia',  shortcut: 'C', icon: () => <Icon.Crop /> },
+  { id: 'select', shortcut: 'V', icon: () => <Icon.Cursor /> },
+  { id: 'text', shortcut: 'T', icon: () => <Icon.Text /> },
+  { id: 'image', shortcut: 'I', icon: () => <Icon.Image /> },
+  { id: 'rect', shortcut: 'R', icon: () => <Icon.Rect /> },
+  { id: 'erase', shortcut: 'E', icon: () => <Icon.Erase /> },
+  { id: 'crop', shortcut: 'C', icon: () => <Icon.Crop /> },
 ];
 
-function App({ mode, setMode }) {
+const LangSwitch = ({ lang, setLang }) => (
+  <div className="mode-switch lang-switch" role="group" aria-label="Lingua / Language">
+    {['it', 'en'].map(l => <button key={l} className={lang === l ? 'active' : ''} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
+  </div>
+);
+
+function App({ active, mode, setMode, lang, setLang }) {
   const { useState, useEffect, useRef, useCallback } = React;
   const [pdfDoc, setPdfDoc] = useState(null);
   const [originalBytes, setOriginalBytes] = useState(null);
@@ -753,30 +890,37 @@ function App({ mode, setMode }) {
   const fileInputRef = useRef(null);
   const imageInputRef = useRef(null);
   const pendingImagePos = useRef(null);
+  const loadId = useRef(0);
 
-  const showToast = (msg, type = 'default') => { setToast({ msg, type }); setTimeout(() => setToast(null), 2200); };
+  const showToast = (msg, type = 'default') => { setToast({ msg, type }); setTimeout(() => setToast(null), type === 'error' ? 6000 : 2200); };
+  const showExportError = (err, fallback) => {
+    console.error(err);
+    showToast(err.badChars ? t('badChars', { page: err.page, chars: err.badChars.slice(0, 8).map(c => `“${c}”`).join(' ') }) : fallback, 'error');
+  };
 
   const loadFile = async (file) => {
     if (!file) return;
-    setLoading('Caricamento PDF...');
+    setLoading(t('loadingPdf'));
     try {
       const buf = await window.PDFEdUtils.fileToArrayBuffer(file);
       const exportCopy = buf.slice(0), renderCopy = buf.slice(0);
       const doc = await pdfjsLib.getDocument({ data: renderCopy }).promise;
       setPdfDoc(doc); setOriginalBytes(new Uint8Array(exportCopy));
       setFileName(file.name); setTotalPages(doc.numPages); setCurrentPage(1);
-      setPageEdits({}); setCropMap({}); setHistory({ past: [], future: [] }); setSelectedId(null);
-      showToast('PDF caricato', 'success');
+      setPageEdits({}); setCropMap({}); setHistory({ past: [], future: [] }); setSelectedId(null); setThumbs({}); setPageDims({});
+      const id = ++loadId.current;
+      showToast(t('pdfLoaded'), 'success');
       // Generate thumbnails progressively in background so the UI is usable immediately
       (async () => {
         for (let i = 1; i <= doc.numPages; i++) {
+          if (id !== loadId.current) return; // nel frattempo è stato aperto un altro file
           const page = await doc.getPage(i); const vp = page.getViewport({ scale: 0.2 });
           const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
           await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-          setThumbs(prev => ({ ...prev, [i]: c.toDataURL('image/png') }));
+          if (id === loadId.current) setThumbs(prev => ({ ...prev, [i]: c.toDataURL('image/png') }));
         }
       })();
-    } catch (err) { console.error(err); showToast('Errore nel caricamento del PDF', 'error'); }
+    } catch (err) { console.error(err); showToast(t('pdfLoadError'), 'error'); }
     finally { setLoading(null); }
   };
 
@@ -828,34 +972,36 @@ function App({ mode, setMode }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (!active) return;
       if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
       if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) { undo(); e.preventDefault(); return; }
       if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) { redo(); e.preventDefault(); return; }
-      const t = TOOLS.find(t => t.shortcut.toLowerCase() === e.key.toLowerCase()); if (t) setTool(t.id);
+      if (!pdfDoc || e.ctrlKey || e.metaKey || e.altKey) return;
+      const hit = TOOLS.find(tl => tl.shortcut.toLowerCase() === e.key.toLowerCase()); if (hit) setTool(hit.id);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [pageEdits, cropMap]);
+  }, [active, pdfDoc, pageEdits, cropMap]);
 
   const onExport = async () => {
-    if (!originalBytes) return; setLoading('Generazione PDF...');
+    if (!originalBytes) return; setLoading(t('loadingExport'));
     try {
-      const pdfBytes = await exportEditedPdf({ originalBytes: originalBytes.slice(0), pageEdits, pageDimsMap: pageDims, cropMap });
+      const pdfBytes = await exportEditedPdf({ originalBytes: originalBytes.slice(0), pageEdits, cropMap });
       const blob = new Blob([pdfBytes], { type: 'application/pdf' }); const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `${(fileName || 'documento').replace(/\.pdf$/i,'')}-modificato.pdf`;
+      const a = document.createElement('a'); a.href = url; a.download = `${(fileName || t('fileDefault')).replace(/\.pdf$/i,'')}-${t('fileSuffix')}.pdf`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('PDF esportato', 'success');
-    } catch (err) { console.error(err); showToast("Errore durante l'esportazione", 'error'); }
+      showToast(t('pdfExported'), 'success');
+    } catch (err) { showExportError(err, t('exportError')); }
     finally { setLoading(null); }
   };
 
   const onPrint = async () => {
-    if (!originalBytes) return; setLoading('Preparazione stampa...');
+    if (!originalBytes) return; setLoading(t('loadingPrint'));
     try {
-      const pdfBytes = await exportEditedPdf({ originalBytes: originalBytes.slice(0), pageEdits, pageDimsMap: pageDims, cropMap });
+      const pdfBytes = await exportEditedPdf({ originalBytes: originalBytes.slice(0), pageEdits, cropMap });
       const blob = new Blob([pdfBytes], { type: 'application/pdf' }); const url = URL.createObjectURL(blob);
       const w = window.open(url, '_blank'); if (w) setTimeout(() => { try { w.print(); } catch(e) {} }, 800);
-    } catch (err) { console.error(err); showToast('Errore durante la stampa', 'error'); }
+    } catch (err) { showExportError(err, t('printError')); }
     finally { setLoading(null); }
   };
 
@@ -864,9 +1010,9 @@ function App({ mode, setMode }) {
   const totalEdits = Object.values(pageEdits).reduce((a, b) => a + (b?.length || 0), 0) + Object.values(cropMap).filter(Boolean).length;
 
   return (
-    <div className="app">
+    <div className="app" style={active ? undefined : { display: 'none' }}>
       <div className="topbar">
-        <div className="logo"><div className="logo-mark">PDF</div><span>Editor PDF</span></div>
+        <div className="logo"><div className="logo-mark">PDF</div><span>{t('appTitle')}</span></div>
         <div className="mode-switch">
           <button className={mode === 'editor' ? 'active' : ''} onClick={() => setMode('editor')}>Editor</button>
           <button className={mode === 'collage' ? 'active' : ''} onClick={() => setMode('collage')}>Collage</button>
@@ -874,31 +1020,32 @@ function App({ mode, setMode }) {
         {fileName && (
           <div className="file-name">
             <Icon.Logo /><span className="truncate">{fileName}</span>
-            <span style={{ color:'var(--ink-3)', fontSize:12, fontFamily:'var(--font-mono)' }}>· {totalEdits} {totalEdits === 1 ? 'modifica' : 'modifiche'}</span>
+            <span style={{ color:'var(--ink-3)', fontSize:12, fontFamily:'var(--font-mono)' }}>· {totalEdits} {t(totalEdits === 1 ? 'edit' : 'edits')}</span>
           </div>
         )}
         <div className="spacer" />
         <div className="actions">
-          <button className="icon-btn" onClick={undo} disabled={!history.past.length} title="Annulla (Ctrl+Z)"><Icon.Undo /></button>
-          <button className="icon-btn" onClick={redo} disabled={!history.future.length} title="Ripristina (Ctrl+Shift+Z)"><Icon.Redo /></button>
+          <button className="icon-btn" onClick={undo} disabled={!history.past.length} title={t('undo')}><Icon.Undo /></button>
+          <button className="icon-btn" onClick={redo} disabled={!history.future.length} title={t('redo')}><Icon.Redo /></button>
           <div style={{ width:1, height:20, background:'var(--line)', margin:'0 6px' }} />
-          <button className="btn" onClick={() => fileInputRef.current?.click()}><Icon.Upload />{pdfDoc ? 'Apri altro' : 'Apri PDF'}</button>
-          <button className="btn" onClick={onPrint} disabled={!pdfDoc}><Icon.Print />Stampa</button>
-          <button className="btn btn-accent" onClick={onExport} disabled={!pdfDoc}><Icon.Download />Scarica PDF</button>
+          <button className="btn" onClick={() => fileInputRef.current?.click()}><Icon.Upload />{pdfDoc ? t('openOther') : t('openPdf')}</button>
+          <button className="btn" onClick={onPrint} disabled={!pdfDoc}><Icon.Print />{t('print')}</button>
+          <button className="btn btn-accent" onClick={onExport} disabled={!pdfDoc}><Icon.Download />{t('downloadPdf')}</button>
+          <LangSwitch lang={lang} setLang={setLang} />
         </div>
-        <input ref={fileInputRef} type="file" accept="application/pdf" className="hidden-input" onChange={(e) => loadFile(e.target.files?.[0])} />
+        <input ref={fileInputRef} type="file" accept="application/pdf" className="hidden-input" onChange={(e) => { loadFile(e.target.files?.[0]); e.target.value = ''; }} />
         <input ref={imageInputRef} type="file" accept="image/*" className="hidden-input" onChange={onImageInput} />
       </div>
 
       <div className="toolbar">
-        {TOOLS.map((t, i) => (
-          <React.Fragment key={t.id}>
+        {TOOLS.map((tl, i) => (
+          <React.Fragment key={tl.id}>
             {i === 1 && <div className="tool-divider" />}
-            <button className={`tool ${tool === t.id ? 'active' : ''}`}
-              onClick={() => { setTool(t.id); if (t.id === 'image' && pdfDoc) { pendingImagePos.current = null; imageInputRef.current?.click(); } }}
+            <button className={`tool ${tool === tl.id ? 'active' : ''}`}
+              onClick={() => { setTool(tl.id); if (tl.id === 'image' && pdfDoc) { pendingImagePos.current = null; imageInputRef.current?.click(); } }}
               disabled={!pdfDoc}>
-              {t.icon()}
-              <span className="tool-tip">{t.label}<kbd>{t.shortcut}</kbd></span>
+              {tl.icon()}
+              <span className="tool-tip">{t('tool_' + tl.id)}<kbd>{tl.shortcut}</kbd></span>
             </button>
           </React.Fragment>
         ))}
@@ -909,14 +1056,14 @@ function App({ mode, setMode }) {
           <div className={`canvas-empty ${dragOver ? 'dragover' : ''}`}>
             <div className="drop-zone">
               <div className="upload-icon"><Icon.Upload /></div>
-              <h2>Carica un PDF per iniziare</h2>
-              <p>Trascina un file qui oppure clicca per selezionarlo dal computer.</p>
-              <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}><Icon.Upload />Seleziona PDF</button>
-              <div className="formats">PDF · max 100MB · privato sul tuo dispositivo</div>
+              <h2>{t('emptyTitle')}</h2>
+              <p>{t('emptyText')}</p>
+              <button className="btn btn-primary" onClick={() => fileInputRef.current?.click()}><Icon.Upload />{t('choosePdf')}</button>
+              <div className="formats">{t('emptyNote')}</div>
             </div>
           </div>
         ) : (
-          <CanvasView pdfDoc={pdfDoc} currentPage={currentPage} zoom={zoom}
+          <CanvasView active={active} pdfDoc={pdfDoc} currentPage={currentPage} zoom={zoom}
             pageObjects={currentObjects} setPageObjects={setCurrentObjectsRaw} onBeforeChange={() => pushHistory(captureSnapshot())}
             selectedId={selectedId} setSelectedId={setSelectedId}
             tool={tool} setTool={setTool} onAddObject={onAddObject}
@@ -933,7 +1080,7 @@ function App({ mode, setMode }) {
       <div className="pages-strip">
         {pdfDoc && Array.from({ length: totalPages }).map((_, i) => (
           <div key={i} className={`page-thumb ${currentPage === i+1 ? 'active' : ''}`}
-            onClick={() => { setCurrentPage(i+1); setSelectedId(null); }} title={`Pagina ${i+1}`}>
+            onClick={() => { setCurrentPage(i+1); setSelectedId(null); }} title={`${t('page')} ${i+1}`}>
             {thumbs[i+1] && <img src={thumbs[i+1]} alt="" style={{ width:'100%', height:'100%', objectFit:'contain', display:'block' }} />}
           </div>
         ))}
@@ -953,7 +1100,7 @@ function App({ mode, setMode }) {
 }
 
 // ===== COLLAGE MODE: pick pages from multiple PDFs into one new document =====
-function CollageView({ mode, setMode }) {
+function CollageView({ active, mode, setMode, lang, setLang }) {
   const { useState, useRef } = React;
   const [sources, setSources] = useState([]);   // { id, name, bytes, numPages, thumbs: {pageNum: dataURL} }
   const [selection, setSelection] = useState([]); // ordered [{ key, srcId, page }]  (page is 1-based)
@@ -969,7 +1116,7 @@ function CollageView({ mode, setMode }) {
   const addFiles = async (fileList) => {
     const files = Array.from(fileList || []).filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
     if (!files.length) return;
-    setLoading('Caricamento PDF...');
+    setLoading(t('loadingPdf'));
     try {
       for (const file of files) {
         const buf = await window.PDFEdUtils.fileToArrayBuffer(file);
@@ -990,8 +1137,8 @@ function CollageView({ mode, setMode }) {
           }
         })();
       }
-      showToast(files.length > 1 ? `${files.length} PDF aggiunti` : 'PDF aggiunto', 'success');
-    } catch (err) { console.error(err); showToast('Errore nel caricamento del PDF', 'error'); }
+      showToast(files.length > 1 ? t('pdfsAdded', { n: files.length }) : t('pdfAdded'), 'success');
+    } catch (err) { console.error(err); showToast(t('pdfLoadError'), 'error'); }
     finally { setLoading(null); }
   };
 
@@ -1014,7 +1161,7 @@ function CollageView({ mode, setMode }) {
 
   const onExport = async () => {
     if (!selection.length) return;
-    setLoading('Creazione PDF combinato...');
+    setLoading(t('loadingMerge'));
     try {
       const { PDFDocument } = PDFLib;
       const out = await PDFDocument.create();
@@ -1029,28 +1176,29 @@ function CollageView({ mode, setMode }) {
       const blob = new Blob([bytes], { type: 'application/pdf' }); const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = 'collage.pdf';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('PDF combinato scaricato', 'success');
-    } catch (err) { console.error(err); showToast('Errore durante la creazione del PDF', 'error'); }
+      showToast(t('merged'), 'success');
+    } catch (err) { console.error(err); showToast(t('mergeError'), 'error'); }
     finally { setLoading(null); }
   };
 
   const totalPagesLoaded = sources.reduce((a, s) => a + s.numPages, 0);
 
   return (
-    <div className="collage">
+    <div className="collage" style={active ? undefined : { display: 'none' }}>
       <div className="topbar">
-        <div className="logo"><div className="logo-mark">PDF</div><span>Editor PDF</span></div>
+        <div className="logo"><div className="logo-mark">PDF</div><span>{t('appTitle')}</span></div>
         <div className="mode-switch">
           <button className={mode === 'editor' ? 'active' : ''} onClick={() => setMode('editor')}>Editor</button>
           <button className={mode === 'collage' ? 'active' : ''} onClick={() => setMode('collage')}>Collage</button>
         </div>
         {sources.length > 0 && (
-          <div className="file-name"><Icon.Layers /><span>{sources.length} file · {totalPagesLoaded} pagine</span></div>
+          <div className="file-name"><Icon.Layers /><span>{sources.length} {t('files')} · {totalPagesLoaded} {t(totalPagesLoaded === 1 ? 'pageLower' : 'pagesLower')}</span></div>
         )}
         <div className="spacer" />
         <div className="actions">
-          <button className="btn" onClick={() => fileRef.current?.click()}><Icon.Upload />Aggiungi PDF</button>
-          <button className="btn btn-accent" onClick={onExport} disabled={!selection.length}><Icon.Download />Scarica PDF combinato</button>
+          <button className="btn" onClick={() => fileRef.current?.click()}><Icon.Upload />{t('addPdf')}</button>
+          <button className="btn btn-accent" onClick={onExport} disabled={!selection.length}><Icon.Download />{t('downloadMerged')}</button>
+          <LangSwitch lang={lang} setLang={setLang} />
         </div>
         <input ref={fileRef} type="file" accept="application/pdf" multiple className="hidden-input" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
       </div>
@@ -1064,10 +1212,10 @@ function CollageView({ mode, setMode }) {
             <div className={`canvas-empty ${dragOver ? 'dragover' : ''}`} style={{ maxWidth: 480 }}>
               <div className="drop-zone">
                 <div className="upload-icon"><Icon.Layers /></div>
-                <h2>Crea un collage di PDF</h2>
-                <p>Aggiungi due o più PDF, poi scegli le pagine che ti servono e in che ordine per comporre un nuovo documento.</p>
-                <button className="btn btn-primary" onClick={() => fileRef.current?.click()}><Icon.Upload />Aggiungi PDF</button>
-                <div className="formats">PDF · tutto resta sul tuo dispositivo</div>
+                <h2>{t('collageTitle')}</h2>
+                <p>{t('collageText')}</p>
+                <button className="btn btn-primary" onClick={() => fileRef.current?.click()}><Icon.Upload />{t('addPdf')}</button>
+                <div className="formats">{t('collageNote')}</div>
               </div>
             </div>
           ) : (
@@ -1076,16 +1224,16 @@ function CollageView({ mode, setMode }) {
                 <div className="src-head">
                   <Icon.Logo />
                   <span className="nm" title={src.name}>{src.name}</span>
-                  <span className="ct">{src.numPages} pagine</span>
-                  <button className="icon-btn rm" title="Rimuovi questo file" onClick={() => removeSource(src.id)}><Icon.Trash /></button>
+                  <span className="ct">{src.numPages} {t(src.numPages === 1 ? 'pageLower' : 'pagesLower')}</span>
+                  <button className="icon-btn rm" title={t('removeFile')} onClick={() => removeSource(src.id)}><Icon.Trash /></button>
                 </div>
                 <div className="src-grid">
                   {Array.from({ length: src.numPages }).map((_, i) => {
                     const page = i + 1; const n = usedCount(src.id, page);
                     return (
-                      <div className="pg-card" key={page} onClick={() => addPage(src.id, page)} title={`Aggiungi pagina ${page}`}>
+                      <div className="pg-card" key={page} onClick={() => addPage(src.id, page)} title={t('addPage', { n: page })}>
                         <div className="thumb">{src.thumbs[page] ? <img src={src.thumbs[page]} alt="" /> : <span className="ph">…</span>}</div>
-                        <div className="lbl">Pagina {page}</div>
+                        <div className="lbl">{t('page')} {page}</div>
                         <div className="add-ov"><span className="plus"><Icon.Plus /></span></div>
                         {n > 0 && <div className="used">{n}</div>}
                       </div>
@@ -1099,12 +1247,12 @@ function CollageView({ mode, setMode }) {
 
         <div className="collage-side">
           <div className="side-head">
-            <h3>Documento combinato</h3>
-            <div className="sub">{selection.length} {selection.length === 1 ? 'pagina' : 'pagine'}</div>
+            <h3>{t('mergedDoc')}</h3>
+            <div className="sub">{selection.length} {t(selection.length === 1 ? 'pageLower' : 'pagesLower')}</div>
           </div>
           {selection.length === 0 ? (
             <div className="combined-empty">
-              <div><Icon.Layers /><p>Clicca le pagine a sinistra per aggiungerle qui, nell'ordine che preferisci.</p></div>
+              <div><Icon.Layers /><p>{t('mergedEmpty')}</p></div>
             </div>
           ) : (
             <div className="combined-list">
@@ -1120,22 +1268,22 @@ function CollageView({ mode, setMode }) {
                     <span className="idx">{idx + 1}</span>
                     <div className="mini">{src && src.thumbs[item.page] ? <img src={src.thumbs[item.page]} alt="" /> : null}</div>
                     <div className="info">
-                      <div className="f" title={src ? src.name : ''}>{src ? src.name : 'File rimosso'}</div>
-                      <div className="p">pagina {item.page}</div>
+                      <div className="f" title={src ? src.name : ''}>{src ? src.name : t('removedFile')}</div>
+                      <div className="p">{t('pageLower')} {item.page}</div>
                     </div>
                     <div className="ctrls">
-                      <button title="Sposta su" onClick={() => moveItem(item.key, -1)} disabled={idx === 0}><Icon.ChevronUp /></button>
-                      <button title="Sposta giù" onClick={() => moveItem(item.key, 1)} disabled={idx === selection.length - 1}><Icon.ChevronDown /></button>
+                      <button title={t('moveUp')} onClick={() => moveItem(item.key, -1)} disabled={idx === 0}><Icon.ChevronUp /></button>
+                      <button title={t('moveDown')} onClick={() => moveItem(item.key, 1)} disabled={idx === selection.length - 1}><Icon.ChevronDown /></button>
                     </div>
-                    <button className="rm-btn" title="Rimuovi" onClick={() => removeItem(item.key)}><Icon.X /></button>
+                    <button className="rm-btn" title={t('remove')} onClick={() => removeItem(item.key)}><Icon.X /></button>
                   </div>
                 );
               })}
             </div>
           )}
           <div className="side-foot">
-            <button className="btn" onClick={() => setSelection([])} disabled={!selection.length}>Svuota</button>
-            <button className="btn btn-accent" onClick={onExport} disabled={!selection.length}><Icon.Download />Scarica</button>
+            <button className="btn" onClick={() => setSelection([])} disabled={!selection.length}>{t('clear')}</button>
+            <button className="btn btn-accent" onClick={onExport} disabled={!selection.length}><Icon.Download />{t('download')}</button>
           </div>
         </div>
       </div>
@@ -1146,13 +1294,19 @@ function CollageView({ mode, setMode }) {
   );
 }
 
-// ===== ROOT: switches between the editor and the collage screen =====
+// ===== ROOT: editor e collage restano entrambi montati, così il lavoro non si perde cambiando schermata =====
 function Root() {
   const { useState } = React;
   const [mode, setMode] = useState('editor');
-  return mode === 'collage'
-    ? <CollageView mode={mode} setMode={setMode} />
-    : <App mode={mode} setMode={setMode} />;
+  const [lang, setLangState] = useState(currentLang);
+  const setLang = (l) => { applyLang(l); setLangState(l); };
+  const shared = { mode, setMode, lang, setLang };
+  return (
+    <>
+      <App active={mode === 'editor'} {...shared} />
+      <CollageView active={mode === 'collage'} {...shared} />
+    </>
+  );
 }
 
 // Boot: wait for pdfjsLib, PDFLib, and React
